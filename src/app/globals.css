@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
+/* ======================
+   🎯 FONT VARIABLES
+====================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-primary: var(--font-inter);
+  --font-heading: var(--font-poppins); /* you can change later */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ======================
+   🔧 RESET
+====================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+
+  /* ✅ Default font */
+  font-family: var(--font-primary), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  min-width: 0;
+}
+
+/* ======================
+   🎨 FONT UTILITY CLASSES
+====================== */
+.font-primary {
+  font-family: var(--font-primary);
+}
+
+.font-heading {
+  font-family: var(--font-heading) !important;
+  font-weight: 700;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Equal Height Swiper Slides */
+.category-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.category-swiper .swiper-slide > a {
+  width: 100%;
+}
+
+.featured-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.featured-swiper .swiper-slide > div {
+  width: 100%;
+}
+
+/* Equal Height Testimonial Cards */
+
+.testimonial-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.testimonial-swiper .swiper-slide > div {
+  width: 100%;
 }
